@@ -689,6 +689,58 @@ class Mapping(unittest.TestCase):
             self.assertTrue(os.path.isfile(os.path.join(FIX, "openapi", engine + ".yaml")), engine)
 
 
+class References(unittest.TestCase):
+    """Every recipe call uses params and enum values from its engine's OpenAPI file, and every engine is in engines.md."""
+    refs = os.path.join(ROOT, "skills", "searchapi", "references")
+
+    def read(self, *path):
+        with open(os.path.join(*path), encoding="utf-8") as f:
+            return f.read()
+
+    def test_recipe_calls_match_openapi(self):
+        text = self.read(self.refs, "recipes.md")
+        listed = set(re.findall(r"(?m)^- `([a-z0-9_]+)`", self.read(self.refs, "engines.md")))
+        checked = 0
+        for span in re.findall(r"`([a-z0-9_]+ [^`\n]*=[^`\n]*)`", text):
+            engine, *pairs = shlex.split(span)
+            self.assertTrue(engine in listed, span)
+            with open(os.path.join(FIX, "openapi", engine + ".yaml"), encoding="utf-8") as f:
+                spec = {p["name"]: p for p in sa.oas_params(f.read()) if isinstance(p, dict) and p.get("name")}
+            for pair in pairs:
+                name, value = pair.split("=", 1)
+                self.assertIn(name, spec, "%s: no param %s" % (engine, name))
+                enum = (spec[name].get("schema") or {}).get("enum")
+                if enum and not re.match(r"^[A-Z]+$", value):
+                    self.assertIn(value, enum, "%s: %s=%s" % (engine, name, value))
+                checked += 1
+        print("\n  recipes: %d params checked against OpenAPI" % checked)
+        self.assertGreater(checked, 60)
+
+    def test_engines_md_lists_every_named_engine(self):
+        listed = set(re.findall(r"(?m)^- `([a-z0-9_]+)`", self.read(self.refs, "engines.md")))
+        self.assertGreater(len(listed), 150)
+        families = {e.split("_")[0] for e in listed}
+        for path in (os.path.join(self.refs, "recipes.md"), os.path.join(self.refs, "..", "SKILL.md")):
+            text = re.sub(r"(?ms)^## Connect\n.*?(?=^## )", "", self.read(path))
+            named = {t for t in re.findall(r"`([a-z0-9_]+)[` ]", text)
+                     if (t in families or t.split("_")[0] in families) and not t.endswith("_token")}
+            self.assertGreater(len(named), 10, path)
+            self.assertEqual(sorted(named - listed), [], path)
+
+    def test_evals_name_real_engines(self):
+        listed = set(re.findall(r"(?m)^- `([a-z0-9_]+)`", self.read(self.refs, "engines.md")))
+        evals = json.loads(self.read(ROOT, "evals", "searchapi", "evals.json"))
+        triggers = json.loads(self.read(ROOT, "evals", "searchapi", "triggers.json"))
+        self.assertEqual(evals["skill_name"], "searchapi")
+        self.assertEqual(len({e["id"] for e in evals["evals"]}), len(evals["evals"]))
+        self.assertEqual({type(t["should_trigger"]) for t in triggers}, {bool})
+        families = {e.split("_")[0] for e in listed}
+        named = {w for e in evals["evals"] for x in e["expectations"]
+                 for w in re.findall(r"\b([a-z0-9]+_[a-z0-9_]+)\b", x) if w.split("_")[0] in families}
+        self.assertGreater(len(named), 8)
+        self.assertEqual(sorted(named - listed), [])
+
+
 class MigrateSample(MockCase):
     """A SerpApi snippet, converted with the mapping, runs correctly against the mock."""
 

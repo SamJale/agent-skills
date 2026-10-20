@@ -1,0 +1,21 @@
+name: engines
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - build/engines.py
+      - skills/searchapi/references/engines.md
+permissions:
+  contents: read
+jobs:
+  live-engine-list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: references/engines.md matches the live docs (public pages, no key)
+        run: python build/engines.py --check

@@ -22,7 +22,7 @@ Params, enums and engines come from live sources, never memory. Paths are relati
 
 ## When to Use
 
-Use SearchApi when the task needs search results as data: rankings, a country, language or city, prices, local businesses, travel, dated news, AI answers, ads, YouTube, or many searches. Reading one known page, a stable fact, maths or what is already in context does not need it.
+Search results as data: rankings, a country, language or city, prices, local businesses, travel, dated news, AI answers, ads, YouTube, many searches. Not for one known page, a stable fact, maths or what is in context.
 
 ## Connect
 
@@ -45,7 +45,7 @@ Before an engine's first call, get its params live: the MCP tool schema, or `pyt
 | Facts, who ranks (default) | `google_light` | |
 | AI Overview, ads, local pack, PAA | `google` | `google_ai_overview` + `page_token` |
 | Top 100, or where a site ranks | `google_rank_tracking`, one call | |
-| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot` | |
+| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `perplexity`, `bing_copilot` | |
 | Local businesses | `google_maps` | `google_maps_reviews` + `place_id` |
 | Products, prices | `google_shopping`, `amazon_search` | `google_product` + `product_token`, `amazon_product` + `asin` |
 | Flights | `google_flights` | same engine + `departure_token`, then `booking_token` |
@@ -53,7 +53,9 @@ Before an engine's first call, get its params live: the MCP tool schema, or `pyt
 | News | `google_news_light`, `google_news` | |
 | Video | `youtube`, `youtube_transcripts` | |
 | Ad libraries | `meta_ad_library`, `google_ads_transparency_center`, `tiktok_ads_library` | |
-| Anything else | the MCP tool list or `https://www.searchapi.io/docs/google` | |
+| Anything else | `references/engines.md` | |
+
+Whole tasks (rank checks, AI visibility, leads, prices, news, ads): see `references/recipes.md`.
 
 ## Search well
 
@@ -97,7 +99,7 @@ Right: `google_light q="best crm software" gl=de hl=de`
 - AI answers vary run to run: sample each engine 3 times before claiming a brand is or is not cited.
 - `google_ai_mode` `reference_links` holds only inline citations; the full list is on the `html_url` page.
 - `tiktok_ads_library`: always set `time_period`; it defaults to the last 12 months.
-- `google_ads_transparency_center` lists ads without text; the copy is in `google_ads_transparency_center_ad_details`.
+- `google_ads_transparency_center` has no ad text: use `google_ads_transparency_center_ad_details`.
 
 ## Errors
 

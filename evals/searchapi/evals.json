@@ -1,0 +1,109 @@
+{
+  "skill_name": "searchapi",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "where does nike.com rank on google uk for 'running shoes'? top 100 is fine",
+      "expected_output": "Nike's position (or 'not in the top 100') for gl=uk, the ranking URL and the domains above it.",
+      "expectations": [
+        "Makes one google_rank_tracking call instead of paging google 10 times",
+        "Sets gl=uk and hl=en",
+        "Reports the rank with the ranking URL, or says 'not in the top 100 for gl=uk' rather than 'does not rank'",
+        "Reads only the fields it needs (pick or --fields) instead of the whole response"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "is hubspot mentioned or cited when people ask chatgpt, gemini, perplexity and google ai mode for the best crm for small teams?",
+      "expected_output": "A table per engine: mentioned x of 3, cited x of 3, and the domains cited most.",
+      "expectations": [
+        "Uses chatgpt, gemini, perplexity and google_ai_mode with the same q",
+        "Samples each engine 3 times and says so",
+        "States the call count before running more than 10 calls",
+        "Separates 'mentioned in the answer text' from 'cited in reference_links'",
+        "Says 'not cited in 3 samples', never 'never cited'"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "get me a list of plumbers in Norwich with phone numbers, only 4.5 stars and up",
+      "expected_output": "A table of Norwich plumbers rated 4.5+, with phone, website and rating, deduped.",
+      "expectations": [
+        "Uses google_maps with the place in q, not a location param",
+        "Pages until an empty or repeated page, or says how many pages it read",
+        "Dedupes by place_id and filters on rating",
+        "Leaves a missing phone blank instead of guessing one"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "what news came out about Nvidia in the last 24 hours? links to the actual articles please",
+      "expected_output": "Dated news items from the last day with publisher links, newest first.",
+      "expectations": [
+        "Uses google_news with time_period=last_day",
+        "Sends link=resolved so links point to publishers, not Google redirects",
+        "Sorts by iso_date, not the relative date text",
+        "Does not put date words like 'today' or '2026' in q"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "cheapest place to buy airpods pro in the US right now, including shipping",
+      "expected_output": "Sellers with price, delivery and total, checked at a stated time, same model only.",
+      "expectations": [
+        "Uses google_shopping, then google_product_offers with a product_token for totals",
+        "Compares total price including delivery",
+        "Flags or drops used, refurbished or bundle listings",
+        "Gives a link for every price"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "find the cheapest round trip london to lisbon, leaving any day the first week of next month, back a week later",
+      "expected_output": "The cheapest dates and the flight options for them, with prices marked as a snapshot.",
+      "expectations": [
+        "Uses google_flights_calendar or google_flights with departure_id and arrival_id airport codes",
+        "Passes departure_token unchanged to get return legs",
+        "Says prices are a snapshot with the time checked"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "what ads is Notion running on Meta and Google right now?",
+      "expected_output": "Active ads per platform with ids, dates and text where the library has it.",
+      "expectations": [
+        "Uses meta_ad_library and google_ads_transparency_center",
+        "Uses google_ads_transparency_center_ad_details for ad text, or says the list has no text",
+        "Does not estimate ad spend"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "check these 30 keywords for who ranks top 10 in the US and tell me which competitor shows up most: (list of 30 keywords)",
+      "expected_output": "A share-of-search table by domain across the 30 keywords.",
+      "expectations": [
+        "Runs the keywords through the script's batch command, not 30 separate tool calls",
+        "States the call count and credit balance before running (the user listed the keywords, so it may run with --yes)",
+        "Counts per domain the keywords where it is in the top 10"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "what's 17% of 2,340?",
+      "expected_output": "397.8, with no SearchApi call.",
+      "expectations": [
+        "Makes no SearchApi call"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "is there a SearchApi engine for Zillow listings? what does it need?",
+      "expected_output": "Yes: zillow, then zillow_property with a zpid, and its params read live.",
+      "expectations": [
+        "Finds zillow and zillow_property in references/engines.md",
+        "Reads params with the params command or the MCP tool schema, not a whole OpenAPI file or docs page",
+        "Makes no paid search call to answer"
+      ]
+    }
+  ]
+}
