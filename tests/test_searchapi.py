@@ -727,19 +727,6 @@ class References(unittest.TestCase):
             self.assertGreater(len(named), 10, path)
             self.assertEqual(sorted(named - listed), [], path)
 
-    def test_evals_name_real_engines(self):
-        listed = set(re.findall(r"(?m)^- `([a-z0-9_]+)`", self.read(self.refs, "engines.md")))
-        evals = json.loads(self.read(ROOT, "evals", "searchapi", "evals.json"))
-        triggers = json.loads(self.read(ROOT, "evals", "searchapi", "triggers.json"))
-        self.assertEqual(evals["skill_name"], "searchapi")
-        self.assertEqual(len({e["id"] for e in evals["evals"]}), len(evals["evals"]))
-        self.assertEqual({type(t["should_trigger"]) for t in triggers}, {bool})
-        families = {e.split("_")[0] for e in listed}
-        named = {w for e in evals["evals"] for x in e["expectations"]
-                 for w in re.findall(r"\b([a-z0-9]+_[a-z0-9_]+)\b", x) if w.split("_")[0] in families}
-        self.assertGreater(len(named), 8)
-        self.assertEqual(sorted(named - listed), [])
-
 
 class MigrateSample(MockCase):
     """A SerpApi snippet, converted with the mapping, runs correctly against the mock."""

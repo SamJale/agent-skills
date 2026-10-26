@@ -165,7 +165,6 @@ The MCP server needs no local settings.
 | `.claude-plugin/`, `.cursor-plugin/`, `.agents/plugins/`, `plugin.json`, `.mcp.json`, `mcp.json`, `gemini-extension.json` | Plugin manifests and MCP config for Claude Code, Cursor, Codex, Grok, Copilot, Kiro and Gemini CLI |
 | `assets/` | logo.png and logo-white.png (wordmark for light and dark themes) and icon.png (512 px square, for listings) |
 | `build/lint.py`, `tests/` | Lint and offline tests against saved real responses and a local mock (no network, no credits) |
-| `evals/searchapi/` | Task evals (`evals.json`) and trigger evals (`triggers.json`) in the [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) format |
 
 ```bash
 python3 build/lint.py
