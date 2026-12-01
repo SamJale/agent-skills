@@ -1,8 +1,8 @@
 {
   "name": "searchapi",
   "displayName": "SearchApi",
-  "version": "1.0.0",
-  "description": "SearchApi for AI agents: live search results as data from 100+ engines (Google, Bing, Maps, Shopping, Flights, News, YouTube, AI answers, ad libraries), lean responses, and a skill to migrate from other SERP APIs.",
+  "version": "1.1.0",
+  "description": "SearchApi for AI agents: live search results as data from 100+ engines (Google, Bing, Maps, Shopping, Flights, News, YouTube, AI answers, ad libraries), plus help moving code from other SERP APIs.",
   "author": {
     "name": "SearchApi",
     "url": "https://www.searchapi.io"

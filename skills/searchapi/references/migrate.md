@@ -1,14 +1,40 @@
-# SERP API to SearchApi mapping
+# Move code from another SERP API to SearchApi
 
-Read SearchApi basics, then only the section for the user's vendor. The SearchApi side is checked against `https://www.searchapi.io/openapi/ENGINE.yaml`, the vendor side against its public docs and SDK source, all on 2026-10-12. "Docs only" marks a SearchApi engine or param that its docs page lists but its OpenAPI file lacks. If a row and the live params disagree, the live `searchapi.py params ENGINE PARAM` wins.
+For code that calls SerpApi, Serper, DataForSEO or Bright Data's SERP API. Follow the steps, then read SearchApi basics and only the user's vendor section. The tables were checked against `https://www.searchapi.io/openapi/ENGINE.yaml` and each vendor's public docs on 2026-10-12. "Docs only" marks a SearchApi engine or param its docs page lists but its OpenAPI file lacks. If a row and the live params disagree, the live params win.
 
 ## Contents
 
+- Steps
+- Traps
 - SearchApi basics
 - SerpApi
 - Serper
 - DataForSEO
 - Bright Data
+
+## Steps
+
+1. **Find the calls.** Search code, config and env files, ignoring case, for:
+   - SerpApi: `serpapi`, `serp_api_key`, `google_search_results`, `google-search-results`, `GoogleSearch(`
+   - Serper: `serper`, and `X-API-KEY` only in a file that also says `serper`
+   - DataForSEO: `dataforseo`, `/v3/serp/`, `/v3/merchant/`, `RestClient`
+   - Bright Data: `brightdata`, `bright_data`, `bdclient`, `brd-customer-`, `brd.superproxy.io`, `brd_json`, `x-unblock-data-format`, `gd_mfz5x93lmsjjjylob`
+
+   List each call site with its engine, params and the response fields the code reads.
+2. **Map each call** with the tables below: the engine, then each param, then each response field.
+3. **Switch auth.** Commit first, or keep a copy of the old code, so step 4 can still run it. The key comes from `SEARCHAPI_API_KEY` (fail fast when it is unset) and goes only in the `Authorization: Bearer` header. Remove the old vendor key from code and config. Keep the user's error handling: a failed search has a top-level `error`.
+4. **Check side by side**, with the user's OK (each check costs a search on both services). Per endpoint, run one identical query on the old code and on SearchApi. Compare result counts, the top 5 links and every field the code reads, in a short table.
+5. **List the gaps**: anything marked "no equivalent" or "docs only", and what you did instead. Never drop a feature silently.
+
+Done when every call site is ported, the user's tests or a sample run pass, and the user has the side-by-side table and the gap list.
+
+## Traps
+
+- SerpApi and SearchApi look alike, but some names differ (`search_query`, `start`, `mkt`, result keys): check every row. SerpApi `google_news` is the news.google.com portal: port it to `google_news_portal`.
+- Port `num` depth as `page` loops, or one `google_rank_tracking` call for a top 100. There is no rank across result blocks (DataForSEO `rank_absolute`, Bright Data `global_rank`).
+- Turn numeric location codes and plain-name `uule` values into `location` names. An encoded `uule` can stay.
+- POST bodies, task queues and batches (DataForSEO tasks, Serper arrays, Bright Data async) become one GET per query.
+- Response keys change case and nesting (Serper camelCase, DataForSEO one mixed `items[]`): port every field the code reads.
 
 ## SearchApi basics
 
@@ -22,7 +48,7 @@ Read SearchApi basics, then only the section for the user's vendor. The SearchAp
 | Top 100 | `google_rank_tracking`, one call |
 | Saved search | `search_metadata.json_url` re-reads a finished search |
 | Unknown params | dropped without an error: compare what you sent with the echoed `search_parameters` |
-| Locations | `location` wants a canonical `City,Region,Country`: a short name resolves to the most popular match, no match is a 400. Look names up with the searchapi skill's free `searchapi.py locations QUERY` |
+| Locations | `location` wants a canonical `City,Region,Country`: a short name resolves to the most popular match, no match is a 400. Look names up with the free locations call in SKILL.md |
 | LangChain | `SearchApiAPIWrapper` (`langchain_community.utilities`) sends the Bearer header and reads `SEARCHAPI_API_KEY`; set its `engine` |
 
 Main engines: `google`, `google_maps`, `google_maps_place`, `google_shopping`, `google_product`, `google_news`, `google_images`, `google_videos`, `google_scholar`, `youtube`, `bing`.
