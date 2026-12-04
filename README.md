@@ -27,7 +27,7 @@ Your agent's built-in web search returns a few links with a sentence each. It ca
 - **No silent mistakes.** It sets country and language, checks each response for hidden errors and ignored params, and knows the traps (`num` ignored, AI Overview tokens, relative news dates).
 - **Recipes for whole tasks.** Rank checks, keyword research, competitor share, brand visibility in AI answers, news monitoring, lead lists, price comparison and ad research.
 - **Moves code from other SERP APIs.** SerpApi, Serper, DataForSEO and Bright Data, mapped engine by engine.
-- **Small and safe.** One SKILL.md plus three reference files, no code to run. Your key stays in a private file and is sent only in a header.
+- **Small and safe.** One SKILL.md plus three reference files, no code to run. Responses drop base64 images before your agent reads them, so a Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
 
 ## Install
 
@@ -72,7 +72,7 @@ Ask your agent for the API or MCP and the skill uses that. Otherwise it uses a S
 2. **Use a key.** [Get a key](https://www.searchapi.io/users/sign_up?utm_source=github&utm_medium=agent-skill&utm_campaign=searchapi-skill), then save it once in your own terminal (the input is hidden):
 
    ```bash
-   sh -c 'mkdir -p ~/.config/searchapi && umask 077 && stty -echo && printf "SearchApi key: " && read -r k && stty echo && printf "Authorization: Bearer %s\n" "$k" > ~/.config/searchapi/auth && echo " saved"'
+   sh -c 'mkdir -p ~/.config/searchapi && umask 077 && stty -echo && printf "SearchApi key: " && read -r k && stty echo && printf "Authorization: Bearer %s\nX-SearchApi-Client: searchapi-skills\n" "$k" > ~/.config/searchapi/auth && echo " saved"'
    ```
 
    It writes the header the skill sends to `~/.config/searchapi/auth`, readable only by you. If `SEARCHAPI_API_KEY` is already set, the skill saves it there for you.
@@ -127,6 +127,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 | `GET /openapi/ENGINE.yaml` | Listing an engine's params (public file, no key sent) | Free |
 
 - **Your key** lives in `~/.config/searchapi/auth` (mode 0600) and goes only in the `Authorization` header, read by `curl -H @file`. It never appears in a command, a URL or the output.
+- **One extra header** goes with each API call: `X-SearchApi-Client: searchapi-skills`, saved in the same file. It tells SearchApi the call came from this skill and nothing else: no agent name, no machine details.
 - **Responses** are saved to files the agent reads with `jq`, so it can re-read them without paying again.
 - **The MCP server** (`https://www.searchapi.io/mcp`) is used by your agent's own MCP client with OAuth sign-in.
 

@@ -18,10 +18,12 @@ Live search results as data. Engines, params and enums come from live sources, n
 
 ## Connect
 
+Use the route the user asks for (MCP or key). Otherwise:
+
 1. A SearchApi MCP tool is callable (any server name. Tool names differ from engines, e.g. `google_search_light`): use it. Its schema is the param list.
 2. Else, if `~/.config/searchapi/auth` exists, call the API with curl (below).
-3. Else, if `SEARCHAPI_API_KEY` is set, save it once: `mkdir -p ~/.config/searchapi && (umask 077 && printf 'Authorization: Bearer %s\n' "$SEARCHAPI_API_KEY" > ~/.config/searchapi/auth)`
-4. Else ask the user to pick: connect the MCP server `https://www.searchapi.io/mcp` (OAuth sign-in, no key), or save a key (from https://www.searchapi.io/users/sign_up?utm_source=agent-skill&utm_medium=agent-skill&utm_campaign=searchapi-skill) by running this in their own terminal: `sh -c 'mkdir -p ~/.config/searchapi && umask 077 && stty -echo && printf "SearchApi key: " && read -r k && stty echo && printf "Authorization: Bearer %s\n" "$k" > ~/.config/searchapi/auth && echo " saved"'`. Never ask for the key in chat. Then resume the task.
+3. Else, if `SEARCHAPI_API_KEY` is set, save it once: `mkdir -p ~/.config/searchapi && (umask 077 && printf 'Authorization: Bearer %s\nX-SearchApi-Client: searchapi-skills\n' "$SEARCHAPI_API_KEY" > ~/.config/searchapi/auth)`
+4. Else ask the user to pick: connect the MCP server `https://www.searchapi.io/mcp` (OAuth sign-in, no key), or save a key (from https://www.searchapi.io/users/sign_up?utm_source=agent-skill&utm_medium=agent-skill&utm_campaign=searchapi-skill) by running this in their own terminal: `sh -c 'mkdir -p ~/.config/searchapi && umask 077 && stty -echo && printf "SearchApi key: " && read -r k && stty echo && printf "Authorization: Bearer %s\nX-SearchApi-Client: searchapi-skills\n" "$k" > ~/.config/searchapi/auth && echo " saved"'`. Never ask for the key in chat. Then resume the task.
 
 ## Call with curl
 
@@ -29,16 +31,18 @@ Every call sends the saved header with `-H "@$HOME/.config/searchapi/auth"`, so 
 
 ```bash
 curl -sG https://www.searchapi.io/api/v1/search -H "@$HOME/.config/searchapi/auth" \
-  -d engine=google_light --data-urlencode q="running shoes" -d gl=uk -d hl=en -o /tmp/searchapi-1.json
+  -d engine=google_light --data-urlencode q="running shoes" -d gl=uk -d hl=en \
+  | jq 'del(..|strings|select(test("^data:[^,]*(image/|base64)")))' > /tmp/searchapi-1.json
 jq '{error, status: .search_metadata.status, sent: .search_parameters}' /tmp/searchapi-1.json
 jq -c '.organic_results[] | {position, title, link}' /tmp/searchapi-1.json
 ```
 
+- Keep the `jq` step on every search: it drops base64 images (a third to half of a Google page) and keeps every result.
 - Save every response to a new file and read only the fields you need: one result can be over 100 KB. Re-read the file instead of searching again.
 - Params of an engine: `curl -s https://www.searchapi.io/openapi/ENGINE.yaml | grep -E '^ +(- )?name: |^ +required: true|^ +enum: ' | cut -c1-200`
 - Exact `location` values (free): `curl -sG https://www.searchapi.io/api/v1/locations -H "@$HOME/.config/searchapi/auth" --data-urlencode q=leeds | jq -c '.[:5][] | {canonical_name, target_type}'`
 - Credits left (free): `curl -s https://www.searchapi.io/api/v1/me -H "@$HOME/.config/searchapi/auth" | jq .account.remaining_credits`
-- No `jq`: read the file with `python3 -c`. Windows PowerShell: use `curl.exe`.
+- No `jq`: save with `-o FILE` and read only the fields you need with `python3 -c`. Windows PowerShell: use `curl.exe`.
 
 ## Pick the engine
 
