@@ -25,9 +25,10 @@ Your agent's built-in web search returns a few links with a sentence each. It ca
 
 - **The right engine first time.** A route table for rankings, local businesses, prices, flights, news, AI answers and ads, plus a list of every engine grouped by job.
 - **No silent mistakes.** It sets country and language, checks each response for hidden errors and ignored params, and knows the traps (`num` ignored, AI Overview tokens, relative news dates).
+- **Scrapes any public page.** When a site has no engine, it gets the page's HTML, runs its JavaScript when the content needs it, and reads out the text, links or embedded data.
 - **Recipes for whole tasks.** Rank checks, keyword research, competitor share, brand visibility in AI answers, news monitoring, lead lists, price comparison and ad research.
 - **Moves code from other SERP APIs.** SerpApi, Serper, DataForSEO and Bright Data, mapped engine by engine.
-- **Small and safe.** One SKILL.md plus three reference files, no code to run. Responses drop base64 images before your agent reads them, so a Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
+- **Small and safe.** One SKILL.md plus four reference files, no code to run. Responses drop base64 images before your agent reads them, so a Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
 
 ## Install
 
@@ -135,7 +136,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 
 | Path | What |
 |---|---|
-| `skills/searchapi/` | The skill: `SKILL.md`, `references/engines.md`, `references/recipes.md`, `references/migrate.md`, `agents/openai.yaml` |
+| `skills/searchapi/` | The skill: `SKILL.md`, `references/engines.md`, `references/recipes.md`, `references/migrate.md`, `references/scrape.md`, `agents/openai.yaml` |
 | `commands/` | The `/setup` command, plus its generated `.toml` copy for Gemini CLI (`python3 build/gemini.py`) |
 | `.claude-plugin/`, `.cursor-plugin/`, `.agents/plugins/`, `plugin.json`, `.mcp.json`, `mcp.json`, `gemini-extension.json` | Plugin manifests and MCP config for Claude Code, Cursor, Codex, Grok, Copilot, Kiro and Gemini CLI |
 | `assets/` | Logos and the listing icon |

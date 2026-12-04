@@ -1,6 +1,6 @@
 ---
 name: searchapi
-description: "SearchApi live search results from Google, Bing, Maps, Shopping, Amazon, Flights, Hotels, News, YouTube, AI Mode, ChatGPT, Gemini, ad libraries. Use when a task needs search results as data: rankings, a country, language or city, prices, local businesses, travel, dated news, AI answers, ads or many searches, names SearchApi, or moves code from SerpApi, Serper, DataForSEO or Bright Data. Not for reading one known page or local files."
+description: "SearchApi live search results from Google, Bing, Maps, Shopping, Amazon, Flights, Hotels, News, YouTube, AI Mode, ChatGPT, Gemini, ad libraries and any public web page. Use when a task needs search results as data: rankings, a country, language or city, prices, local businesses, travel, dated news, AI answers, ads or many searches; scrapes a public website; names SearchApi; or moves code from SerpApi, Serper, DataForSEO or Bright Data. Not for local files."
 license: MIT
 metadata:
   version: "1.1.0"
@@ -27,7 +27,7 @@ Use the route the user asks for (MCP or key). Otherwise:
 
 ## Call with curl
 
-Every call sends the saved header with `-H "@$HOME/.config/searchapi/auth"`, so the key never shows in a command, the URL or the output.
+Every call sends the saved header file, so the key never shows in a command or the output.
 
 ```bash
 curl -sG https://www.searchapi.io/api/v1/search -H "@$HOME/.config/searchapi/auth" \
@@ -38,7 +38,7 @@ jq -c '.organic_results[] | {position, title, link}' /tmp/searchapi-1.json
 ```
 
 - Keep the `jq` step on every search: it drops base64 images (a third to half of a Google page) and keeps every result.
-- Save every response to a new file and read only the fields you need: one result can be over 100 KB. Re-read the file instead of searching again.
+- Save every response to a new file and read only the fields you need (one can be 100 KB+). Re-read it instead of searching again.
 - Params of an engine: `curl -s https://www.searchapi.io/openapi/ENGINE.yaml | grep -E '^ +(- )?name: |^ +required: true|^ +enum: ' | cut -c1-200`
 - Exact `location` values (free): `curl -sG https://www.searchapi.io/api/v1/locations -H "@$HOME/.config/searchapi/auth" --data-urlencode q=leeds | jq -c '.[:5][] | {canonical_name, target_type}'`
 - Credits left (free): `curl -s https://www.searchapi.io/api/v1/me -H "@$HOME/.config/searchapi/auth" | jq .account.remaining_credits`
@@ -46,7 +46,7 @@ jq -c '.organic_results[] | {position, title, link}' /tmp/searchapi-1.json
 
 ## Pick the engine
 
-Before an engine's first call, list its params: the MCP tool schema, or the params command above. Filters and sorts (`condition`, `sort_by`, `time_period`) live there. Never guess a param or value.
+Before an engine's first call, list its params: the MCP tool schema, or the params command above. Never guess a param or value.
 
 | Need | Engine | Follow-up |
 |---|---|---|
@@ -61,9 +61,23 @@ Before an engine's first call, list its params: the MCP tool schema, or the para
 | News | `google_news_light`, `google_news` | |
 | Video | `youtube`, `youtube_transcripts` | |
 | Ad libraries | `meta_ad_library`, `google_ads_transparency_center`, `tiktok_ads_library` | |
+| Any other public page | Scrape API (below) | |
 | Anything else | `references/engines.md` | |
 
 Whole tasks (rank checks, AI visibility, leads, prices, news, ads): `references/recipes.md`. Moving code from another SERP API: `references/migrate.md`.
+
+## Scrape a web page
+
+A site's own engine comes first (route table, `references/engines.md`): it returns JSON. Scrape only pages with no engine:
+
+```bash
+curl -sG https://www.searchapi.io/api/v1/scrape -H "@$HOME/.config/searchapi/auth" --max-time 100 \
+  --data-urlencode url="https://example.com/page" -o /tmp/scrape-1.json
+```
+
+- `http` mode (default) costs 1 credit. If the content is missing (an empty shell such as `<div id="root"></div>`, "enable JavaScript"), add `-d mode=browser` (5 credits) and `--data-urlencode wait_for=".price"`.
+- Check `.target.status`: a 200 answer can carry the site's 404. Read the page with `references/scrape.md`, never as raw HTML.
+- MCP: use its scrape tool if listed, else scraping needs a key.
 
 ## Rules
 
@@ -86,7 +100,7 @@ Right: `google_light q="best crm software" gl=de hl=de`
 - `google_maps` has no `location`: put the place in `q` ("plumbers in Norwich") or `ll` (`@52.63,1.29,14z`).
 - News `date` is relative ("3 hours ago"). Only `google_news` adds `iso_date`. For publisher URLs, not Google redirects, send `link=resolved`.
 - AI answers vary run to run: sample each engine 3 times before claiming a brand is or is not cited. `google_ai_mode` `reference_links` holds only inline citations.
-- `tiktok_ads_library` defaults to the last 12 months: set `time_period`. `google_ads_transparency_center` has no ad text: use `google_ads_transparency_center_ad_details`.
+- `tiktok_ads_library` defaults to the last 12 months: set `time_period`.
 
 ## Errors
 

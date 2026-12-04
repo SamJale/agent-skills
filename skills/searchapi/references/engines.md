@@ -28,8 +28,10 @@ Every engine on the docs site, grouped by job. "needs" lists required params oth
 
 **Apps**: `google_play_store` (needs `store`), `google_play_product` (needs `store`, `product_id`), `apple_app_store` (needs `term`), `apple_app_store_top_charts`, `apple_app_store_top_grossing`
 
-**Social and code**: `tiktok_search`, `tiktok_video`, `tiktok_comments`, `tiktok_transcripts`, `tiktok_profile` (needs `username`), `tiktok_profile_videos` (needs `username`), `tiktok_autocomplete`, `instagram_post` (needs `post_id`), `instagram_comments` (needs `post_id`), `instagram_profile` (docs only: `/docs/instagram-profile-api`), `github_search`, `github_profile` (needs `username`), `github_trending`
+**Social and code**: `tiktok_search`, `tiktok_video`, `tiktok_comments`, `tiktok_transcripts`, `tiktok_profile` (needs `username`), `tiktok_profile_videos` (needs `username`), `tiktok_autocomplete`, `instagram_post` (needs `post_id`), `instagram_comments` (needs `post_id`), `instagram_profile` (docs only: `/docs/instagram-profile-api`), `github_search`, `github_profile` (needs `username`), `github_trending`, `reddit_search`, `reddit_comment_search`, `reddit_post`, `reddit_comments`, `reddit_subreddit` (needs `subreddit`), `reddit_subreddit_about` (needs `subreddit`), `reddit_user` (needs `username`), `reddit_user_comments` (needs `username`), `reddit_user_posts` (needs `username`)
 
 **Ad libraries**: `meta_ad_library`, `meta_ad_library_page_search`, `meta_ad_library_page_info` (needs `page_id`), `meta_ad_library_ad_details`, `google_ads_transparency_center`, `google_ads_transparency_center_advertiser_search`, `google_ads_transparency_center_ad_details` (needs `advertiser_id`, `creative_id`), `google_ads_advertiser_info` (needs `advertiser_info_token`), `tiktok_ads_library`, `tiktok_ads_library_advertiser_search`, `tiktok_ads_library_ad_details` (needs `ad_id`), `linkedin_ad_library`, `linkedin_ad_library_ad_details` (needs `ad_id`), `reddit_ad_library`
 
 **Real estate and cars**: `zillow`, `zillow_property` (needs `zpid`), `autoscout24`, `autoscout24_listing` (needs `url`)
+
+**Any other public web page**: the Scrape API, `GET /api/v1/scrape` (needs `url`). Not an engine: see `references/scrape.md`.

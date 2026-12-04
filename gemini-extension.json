@@ -1,7 +1,7 @@
 {
   "name": "searchapi",
   "version": "1.1.0",
-  "description": "SearchApi for AI agents: live search results as data from 100+ engines (Google, Bing, Maps, Shopping, Flights, News, YouTube, AI answers, ad libraries), plus help moving code from other SERP APIs.",
+  "description": "SearchApi for AI agents: live search results as data from 100+ engines (Google, Bing, Maps, Shopping, Flights, News, YouTube, AI answers, ad libraries), the HTML of any public web page, and help moving code from other SERP APIs.",
   "mcpServers": {
     "searchapi": {
       "httpUrl": "https://www.searchapi.io/mcp"
