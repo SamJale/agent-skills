@@ -53,7 +53,7 @@ Before an engine's first call, list its params: the MCP tool schema, or the para
 | Facts, who ranks (default) | `google_light` | |
 | AI Overview, ads, local pack, questions | `google` | `google_ai_overview` + `page_token` |
 | Top 100, or where a site ranks | `google_rank_tracking`, one call | |
-| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `perplexity`, `bing_copilot` | |
+| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot` | |
 | Local businesses | `google_maps` | `google_maps_reviews` + `place_id` |
 | Products, prices | `google_shopping`, `amazon_search` | `google_product` + `product_token`, `amazon_product` + `asin` |
 | Flights | `google_flights` | same engine + `departure_token`, then `booking_token` |
@@ -107,6 +107,7 @@ Right: `google_light q="best crm software" gl=de hl=de`
 | Signal | Do |
 |---|---|
 | 400 or top-level `error` | Fix the param the message names, once |
+| 401 with `SEARCHAPI_API_KEY` set | The saved key may be old: redo Connect step 3 once, retry |
 | 401, 402, 403 | Stop. Show the user the key, credits or plan fix |
 | 429, 5xx | Wait a few seconds, retry once (failed calls are free), then stop and report |
 | Timeout | AI engines take 60 s+: allow 2 minutes a call (`--max-time 120`). Retry once, never loop |

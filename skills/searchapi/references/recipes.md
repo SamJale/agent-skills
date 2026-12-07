@@ -23,7 +23,7 @@ Read only the recipe for the task. Calls are written as `ENGINE param=value`: pa
 
 ## Where a site ranks
 
-`google_rank_tracking q="running shoes" gl=uk hl=en` returns 100 rows in one call. Find the domain in `organic_results[].domain`: `position` is the rank. SERP features (AI Overview, ads, local pack) need `google`. Report the rank or "not in top 100", the ranking URL and the 3 domains above it.
+`google_rank_tracking q="running shoes" gl=uk hl=en` returns 100 rows in one call. Match on `organic_results[].domain`, never `link`: most links are `google.com/goto` redirects. `position` is the rank. For a real URL, send the row's `link_token` to the free `google_resolve` engine. SERP features (AI Overview, ads, local pack) need `google`. Report the rank or "not in top 100", the ranking URL and the 3 domains above it.
 
 ## Keyword and content research
 
@@ -35,8 +35,8 @@ One `google_rank_tracking q=KEYWORD gl=us hl=en num=10` per keyword. Count, per 
 
 ## Brand visibility in AI answers
 
-1. Same `q` on `google_ai_mode`, `chatgpt`, `gemini`, `perplexity`, `bing_copilot`, 3 samples each. Add `google` for the AI Overview. State the call count first (15 to 18).
-2. Per answer: is the brand named in `markdown` (mentioned), and is its domain in `reference_links[].link` (cited)?
+1. Same `q` on `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot`, 3 samples each. Add `google` for the AI Overview. State the call count first (12 to 13).
+2. Per answer: is the brand named in `markdown` (mentioned), and is its domain in `reference_links[].link` (cited)? ChatGPT also lists its sources in `web_results[].link`: count those too.
 3. List the domains cited most across all answers: those are the pages to be on.
 
 Report one row per engine: mentioned (x of 3), cited (x of 3), top cited domains. "Not cited in 3 samples", never "never cited".

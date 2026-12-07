@@ -6,7 +6,7 @@ Every engine on the docs site, grouped by job. "needs" lists required params oth
 
 **Google result parts**: `google_ai_overview` (needs `page_token`), `google_related_questions` (needs `next_page_token`), `google_autocomplete`, `google_forums`, `google_about_this_domain`, `google_about_this_store`, `google_place` (needs `kgmid`), `google_events`, `google_events_details` (needs `event_token`), `google_local` (docs only: `/docs/google-local-api`)
 
-**AI answers**: `google_ai_mode`, `chatgpt`, `gemini`, `perplexity`, `bing_copilot`
+**AI answers**: `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot`
 
 **News**: `google_news`, `google_news_light`, `google_news_portal` (docs only: `/docs/google-news-portal-api`), `bing_news`
 
@@ -30,7 +30,7 @@ Every engine on the docs site, grouped by job. "needs" lists required params oth
 
 **Social and code**: `tiktok_search`, `tiktok_video`, `tiktok_comments`, `tiktok_transcripts`, `tiktok_profile` (needs `username`), `tiktok_profile_videos` (needs `username`), `tiktok_autocomplete`, `instagram_post` (needs `post_id`), `instagram_comments` (needs `post_id`), `instagram_profile` (docs only: `/docs/instagram-profile-api`), `github_search`, `github_profile` (needs `username`), `github_trending`, `reddit_search`, `reddit_comment_search`, `reddit_post`, `reddit_comments`, `reddit_subreddit` (needs `subreddit`), `reddit_subreddit_about` (needs `subreddit`), `reddit_user` (needs `username`), `reddit_user_comments` (needs `username`), `reddit_user_posts` (needs `username`)
 
-**Ad libraries**: `meta_ad_library`, `meta_ad_library_page_search`, `meta_ad_library_page_info` (needs `page_id`), `meta_ad_library_ad_details`, `google_ads_transparency_center`, `google_ads_transparency_center_advertiser_search`, `google_ads_transparency_center_ad_details` (needs `advertiser_id`, `creative_id`), `google_ads_advertiser_info` (needs `advertiser_info_token`), `tiktok_ads_library`, `tiktok_ads_library_advertiser_search`, `tiktok_ads_library_ad_details` (needs `ad_id`), `linkedin_ad_library`, `linkedin_ad_library_ad_details` (needs `ad_id`), `reddit_ad_library`
+**Ad libraries**: `meta_ad_library`, `meta_ad_library_page_search`, `meta_ad_library_page_info` (needs `page_id`), `meta_ad_library_ad_details`, `google_ads_transparency_center`, `google_ads_transparency_center_advertiser_search`, `google_ads_transparency_center_ad_details` (needs `advertiser_id`, `creative_id`), `google_ads_advertiser_info` (needs `advertiser_info_token`), `tiktok_ads_library`, `tiktok_ads_library_advertiser_search`, `tiktok_ads_library_ad_details` (needs `ad_id`), `linkedin_ad_library`, `linkedin_ad_library_ad_details` (needs `ad_id`)
 
 **Real estate and cars**: `zillow`, `zillow_property` (needs `zpid`), `autoscout24`, `autoscout24_listing` (needs `url`)
 

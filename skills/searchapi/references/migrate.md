@@ -66,8 +66,8 @@ Auth and call
 | `next_page()`, `yield_pages()`, legacy `GoogleSearch(...).pagination()` | a loop over `page` that stops on an empty or repeated page |
 | `serpapi.SerpApiError` and its subclasses (`HTTPError`, `TimeoutError`); legacy `SerpApiClientException` or an `error` key in the dict | HTTP status plus top-level `error` |
 | `search_metadata.json_endpoint`, `/searches/{id}.json` | `search_metadata.json_url` |
-| `serpapi.account()`, `/account.json` | the searchapi skill's `credits` command |
-| `serpapi.locations()`, `/locations.json` | the searchapi skill's `locations QUERY` command (free) |
+| `serpapi.account()`, `/account.json` | GET `/api/v1/me` (free) |
+| `serpapi.locations()`, `/locations.json` | GET `/api/v1/locations?q=QUERY` (free) |
 | LangChain `SerpAPIWrapper` | `SearchApiAPIWrapper` (see basics) |
 | `no_cache`, `async`, `json_restrictor`, `output`, `zero_trace` | no equivalent: drop them |
 
@@ -179,10 +179,10 @@ Auth and call
 | `POST https://google.serper.dev/search` (or another endpoint below) with a JSON body, or the same params in the query string | `GET https://www.searchapi.io/api/v1/search` with `engine` and params as a query string |
 | `X-API-KEY` header, or `apiKey` in a GET query | Bearer header; never in the URL |
 | LangChain `GoogleSerperAPIWrapper` (it sends the params in the query string) | `SearchApiAPIWrapper` (see basics) |
-| a JSON array body (mini-batch, up to 100 queries) | one GET per query; many queries: the searchapi skill's `batch` |
+| a JSON array body (mini-batch, up to 100 queries) | one GET per query |
 | error body `message` | top-level `error` |
 | `searchParameters` | `search_parameters` |
-| `credits` in each response, GET `/account` | the searchapi skill's `credits` command |
+| `credits` in each response, GET `/account` | GET `/api/v1/me` (free) |
 | `scrape.serper.dev` (page scraper) | no equivalent |
 
 Engines
@@ -246,7 +246,7 @@ Auth and call
 
 | DataForSEO | SearchApi |
 |---|---|
-| `POST https://api.dataforseo.com/v3/serp/google/organic/live/advanced` (and the other `live/advanced` paths) with a JSON array holding one task: live paths take one task per call | one GET per query; many queries: the searchapi skill's `batch` |
+| `POST https://api.dataforseo.com/v3/serp/google/organic/live/advanced` (and the other `live/advanced` paths) with a JSON array holding one task: live paths take one task per call | one GET per query |
 | `task_post` (up to 100 tasks per call), `tasks_ready`, `task_get/advanced/{id}`, `postback_url`, `pingback_url`, `priority` | none: calls are synchronous; each task becomes one GET |
 | HTTP Basic `login:password` (`RestClient`, `dataforseo-client`) | Bearer key |
 | LangChain `DataForSeoAPIWrapper` | `SearchApiAPIWrapper` (see basics) |
