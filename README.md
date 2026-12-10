@@ -141,6 +141,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 | `.claude-plugin/`, `.cursor-plugin/`, `.agents/plugins/`, `plugin.json`, `.mcp.json`, `mcp.json`, `gemini-extension.json` | Plugin manifests and MCP config for Claude Code, Cursor, Codex, Grok, Copilot, Kiro and Gemini CLI |
 | `assets/` | Logos and the listing icon |
 | `build/lint.py` | Lint: skill size and frontmatter, links, manifests, and the Hermes scanner rules that would block an install (`python3 build/lint.py`) |
+| `build/engines.py` | Rebuilds `references/engines.md` from the live docs (`python3 build/engines.py`, or `--check` to see whether it is out of date) |
 
 ## Docs and support
 
