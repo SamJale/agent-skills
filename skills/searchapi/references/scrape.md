@@ -55,7 +55,6 @@ Never print `outputs.html`: pages run to megabytes. Pull out what you need from 
 |---|---|
 | `invalid_parameter` (400) | Fix the param the message names, once |
 | `blocked_destination` (400) | That address is not scraped. Stop and tell the user |
-| `not_enabled` (403) | Scraping is off for this account: the user turns it on via support@searchapi.io. Stop |
 | `response_too_large` (413) | The page is over 20 MB. Stop |
 | 429, `target_throttled` | Account limit or too many failed scrapes of that site. Wait, then go one page at a time, at most 1 a second |
 | `target_blocked`, `target_unreachable`, `target_unreadable`, `upstream_error` (502) | Report it with the URL. Retry once at most, never loop |

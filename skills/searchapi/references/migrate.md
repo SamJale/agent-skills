@@ -183,7 +183,7 @@ Auth and call
 | error body `message` | top-level `error` |
 | `searchParameters` | `search_parameters` |
 | `credits` in each response, GET `/account` | GET `/api/v1/me` (free) |
-| `scrape.serper.dev` (page scraper) | no equivalent |
+| `scrape.serper.dev` (page scraper) | the Scrape API, `GET /api/v1/scrape`: it returns HTML, so pull the text out with `references/scrape.md` |
 
 Engines
 

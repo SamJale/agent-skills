@@ -28,7 +28,7 @@ Your agent's built-in web search returns a few links with a sentence each. It ca
 - **Scrapes any public page.** When a site has no engine, it gets the page's HTML, runs its JavaScript when the content needs it, and reads out the text, links or embedded data.
 - **Recipes for whole tasks.** Rank checks, keyword research, competitor share, brand visibility in AI answers, news monitoring, lead lists, price comparison and ad research.
 - **Moves code from other SERP APIs.** SerpApi, Serper, DataForSEO and Bright Data, mapped engine by engine.
-- **Small and safe.** One SKILL.md plus four reference files, no code to run. Responses drop base64 images before your agent reads them, so a Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
+- **Small and safe.** One SKILL.md plus four reference files, no code to run. With a key, responses drop base64 images before your agent reads them, so a full Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
 
 ## Install
 
@@ -127,6 +127,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 | `GET /api/v1/me` | Checking credits | Free |
 | `GET /api/v1/locations` | Finding a valid `location` name | Free |
 | `GET /openapi/ENGINE.yaml` | Listing an engine's params (public file, no key sent) | Free |
+| `GET /api/v1/scrape` (`POST` to send a request body) | Reading a page no engine covers | 1 credit, 5 in browser mode. Failed scrapes are free |
 
 - **Your key** lives in `~/.config/searchapi/auth` (mode 0600) and goes only in the `Authorization` header, read by `curl -H @file`. It never appears in a command, a URL or the output.
 - **One extra header** goes with each API call: `X-SearchApi-Client: searchapi-skills`, saved in the same file. It tells SearchApi the call came from this skill and nothing else: no agent name, no machine details.
@@ -146,7 +147,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 
 ## Docs and support
 
-- API docs per engine: [Google](https://www.searchapi.io/docs/google), [Google Maps](https://www.searchapi.io/docs/google-maps), [Google Shopping](https://www.searchapi.io/docs/google-shopping), [Google News](https://www.searchapi.io/docs/google-news), [Google Flights](https://www.searchapi.io/docs/google-flights-api), [Google AI Mode](https://www.searchapi.io/docs/google-ai-mode-api), [Google rank tracking](https://www.searchapi.io/docs/google-rank-tracking-api), [YouTube](https://www.searchapi.io/docs/youtube).
+- API docs per engine: [Google](https://www.searchapi.io/docs/google), [Google Maps](https://www.searchapi.io/docs/google-maps), [Google Shopping](https://www.searchapi.io/docs/google-shopping), [Google News](https://www.searchapi.io/docs/google-news), [Google Flights](https://www.searchapi.io/docs/google-flights-api), [Google AI Mode](https://www.searchapi.io/docs/google-ai-mode-api), [Google rank tracking](https://www.searchapi.io/docs/google-rank-tracking-api), [YouTube](https://www.searchapi.io/docs/youtube), [Scrape API](https://www.searchapi.io/docs/scrape-api).
 - Problems with the skills: [open an issue](https://github.com/searchapi/agent-skills/issues). Account or API questions: support@searchapi.io. Security reports: see [SECURITY.md](SECURITY.md).
 - [Privacy policy](https://www.searchapi.io/legal/privacy), [terms](https://www.searchapi.io/legal/terms). SearchApi is ISO 27001:2022 certified ([Trust Center](https://security.searchapi.io)).
 
