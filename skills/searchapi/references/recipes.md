@@ -54,6 +54,8 @@ One `google_rank_tracking q=KEYWORD gl=us hl=en num=10` per keyword. Count, per 
 
 Report one row per engine: mentioned (x of 3), cited (x of 3), top cited domains. "Not cited in 3 samples", never "never cited".
 
+More AI engines take the same `q` and return the same fields (`markdown`, `reference_links`, `web_results`): `brave_ai_mode`, `duck_ai`, `meta_ai`, `yahoo_scout`, and for those markets `baidu_ai_mode`, `naver_ai_mode` and `yandex_ai_overview`. Add the ones the user names, 3 samples each, and count them in the call total.
+
 ## News and brand monitoring
 
 `google_news q="Acme" gl=us hl=en time_period=last_week sort_by=most_recent link=resolved`, plus `google_forums` for discussions. Dedupe by `link`, sort by `iso_date`. Quote sources, never a sentiment score. On a repeat check, report only links not seen last time.

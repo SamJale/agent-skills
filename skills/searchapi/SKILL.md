@@ -14,7 +14,7 @@ metadata:
 
 # SearchApi
 
-Live search results as data. Engines, params and enums come from live sources, never memory.
+Engines, params and enums come from live sources, never memory.
 
 ## Connect
 
@@ -51,7 +51,7 @@ Before an engine's first call, list its params: the MCP tool schema, or the para
 | Facts, who ranks (default) | `google_light` | |
 | AI Overview, ads, local pack, questions | `google` | `google_ai_overview` + `page_token` |
 | Top 100, or where a site ranks | `google_rank_tracking`, one call | |
-| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot` | |
+| AI answers | `google_ai_mode`, `chatgpt`, `gemini`, `bing_copilot`, `brave_ai_mode`, `duck_ai`, `meta_ai` | |
 | Local businesses | `google_maps` | `google_maps_reviews` + `place_id` |
 | Products, prices | `google_shopping`, `amazon_search` | `google_product` + `product_token`, `amazon_product` + `asin` |
 | Flights | `google_flights` | same engine + `departure_token`, then `booking_token` |
