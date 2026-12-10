@@ -25,7 +25,7 @@ Your agent's built-in web search returns a few links with a sentence each. It ca
 
 - **The right engine first time.** A route table for rankings, local businesses, prices, flights, news, AI answers and ads, plus a list of every engine grouped by job.
 - **No silent mistakes.** It sets country and language, checks each response for hidden errors and ignored params, and knows the traps (`num` ignored, AI Overview tokens, relative news dates).
-- **Scrapes any public page.** When a site has no engine, it gets the page's HTML, runs its JavaScript when the content needs it, and reads out the text, links or embedded data. Scraping is turned on per account: ask support@searchapi.io.
+- **Scrapes any public page.** When a site has no engine, it gets the page's HTML, runs its JavaScript when the content needs it, and reads out the text, links or embedded data.
 - **Recipes for whole tasks.** Rank checks, keyword research, competitor share, brand visibility in AI answers, news monitoring, lead lists, price comparison and ad research.
 - **Moves code from other SERP APIs.** SerpApi, Serper, DataForSEO and Bright Data, mapped engine by engine.
 - **Small and safe.** One SKILL.md plus four reference files, no code to run. With a key, responses drop base64 images before your agent reads them, so a full Google page costs a third to half fewer tokens. Your key stays in a private file and is sent only in a header.
