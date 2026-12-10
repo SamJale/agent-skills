@@ -123,6 +123,7 @@ The skill is instructions only. With a key, your agent calls `www.searchapi.io` 
 | Request | When | Cost |
 |---|---|---|
 | `GET /api/v1/search` | Every search | Credits, for successful searches only. Failed calls are free |
+| `POST /api/v1/search` with `engine=google_resolve` | Turning Google redirect links into real URLs | Free |
 | `GET /api/v1/me` | Checking credits | Free |
 | `GET /api/v1/locations` | Finding a valid `location` name | Free |
 | `GET /openapi/ENGINE.yaml` | Listing an engine's params (public file, no key sent) | Free |
